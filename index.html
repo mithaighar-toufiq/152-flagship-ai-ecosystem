@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#152 Flagship AI Ecosystem — Advanced — TOUSI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <svg width="72" height="72" viewBox="0 0 72 72" role="img" aria-label="TOUSI core logo">
+    <circle cx="36" cy="36" r="13" fill="#addbfd"/>
+    <circle cx="36" cy="36" r="21" fill="none" stroke="#4fc3e8" stroke-width="2.5" stroke-dasharray="7 6"/>
+    <circle cx="36" cy="36" r="30" fill="none" stroke="#1f3a4f" stroke-width="3"/>
+    <circle cx="36" cy="6" r="4" fill="#4fc3e8"/>
+    <circle cx="62" cy="51" r="4" fill="#3fd6a4"/>
+    <circle cx="10" cy="51" r="4" fill="#e8a33d"/>
+    <circle cx="31" cy="31" r="3.5" fill="#0a141f"/>
+    <circle cx="41" cy="31" r="3.5" fill="#0a141f"/>
+    <path d="M29 41 Q36 46 43 41" fill="none" stroke="#0a141f" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+  <div>
+    <h1><span class="num">#152</span> <span class="tousi">TOUSI</span> Flagship AI Ecosystem <span class="badge">Advanced</span></h1>
+    <p class="sub">The capstone of the 152-project build: one central dashboard for the whole ecosystem — every project, the 25-agent roster, and a local assistant that actually executes commands. Everything runs offline, in this single file.</p>
+  </div>
+  <div class="credit-head">
+    <div class="small">TOUSI-152 · PROJECT 152 / 152 · CAPSTONE</div>
+    <div class="big">Built by MITHAIGHAR TOUFIQ</div>
+  </div>
+</header>
+
+<main>
+  <div class="strip" id="strip"></div>
+
+  <div class="grid2">
+    <section class="card" aria-labelledby="explorerH">
+      <h2 id="explorerH">Project explorer — all 152 projects</h2>
+      <p class="hint">The complete TOUSI-152 catalogue in original sequence order, embedded in this file. Filter by level or search by name or number.</p>
+      <div class="filters" id="levelFilters">
+        <button type="button" data-level="All" class="active">All · 152</button>
+        <button type="button" data-level="Beginner">Beginner · 54</button>
+        <button type="button" data-level="Intermediate">Intermediate · 89</button>
+        <button type="button" data-level="Advanced">Advanced · 9</button>
+      </div>
+      <input type="text" id="projectSearch" placeholder="Search projects… e.g. blockchain, chat, 93" aria-label="Search projects">
+      <div class="project-list" id="projectList" style="margin-top:11px"></div>
+      <div class="count-line" id="projectCount"></div>
+    </section>
+
+    <section class="card" aria-labelledby="assistantH">
+      <h2 id="assistantH">TOUSI assistant</h2>
+      <p class="hint">A <b>local rule-based command engine</b> — not a cloud LLM. It understands real commands and executes them against the data on this page. Type <b>help</b> to see everything it can do.</p>
+      <div class="chatlog" id="chatLog" aria-live="polite"></div>
+      <div class="chatrow">
+        <input type="text" id="chatInput" placeholder="Try: find blockchain · add task ship it · calc 152*3" aria-label="Message TOUSI assistant">
+        <button id="sendBtn" type="button">Send</button>
+        <button id="micBtn" type="button" class="ghost" title="Voice input">Mic</button>
+      </div>
+      <div class="voice-row">
+        <label><input type="checkbox" id="speakToggle"> Speak replies aloud</label>
+        <span id="voiceStatus"></span>
+      </div>
+      <div class="chips" id="chips">
+        <button type="button">help</button>
+        <button type="button">how many advanced</button>
+        <button type="button">find blockchain</button>
+        <button type="button">project 152</button>
+        <button type="button">list tasks</button>
+        <button type="button">stats</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="agentsH">
+    <h2 id="agentsH">Agent roster — 25 TOUSI agents</h2>
+    <div class="sim-note"><b>Simulation:</b> agent names and roles describe the TOUSI ecosystem design; their live statuses and "last action" lines below are simulated locally for this dashboard. No agent is actually running or connected from this page.</div>
+    <div class="agents" id="agentGrid"></div>
+    <button id="tickBtn" type="button" class="ghost">Simulate activity tick</button>
+  </section>
+
+  <div class="grid3">
+    <section class="card" aria-labelledby="tasksH">
+      <h2 id="tasksH">Tasks</h2>
+      <p class="hint">Stored in your browser. The assistant can manage these too: "add task …", "done 1", "delete task 1".</p>
+      <div class="chatrow" style="margin-top:0">
+        <input type="text" id="taskInput" placeholder="New task…" aria-label="New task">
+        <button id="addTaskBtn" type="button">Add</button>
+      </div>
+      <div class="err" id="taskError" role="alert"></div>
+      <ul class="items" id="taskList"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="notesH">
+      <h2 id="notesH">Notes</h2>
+      <p class="hint">Quick local notes. Assistant: "note …", "list notes", "delete note 1".</p>
+      <div class="chatrow" style="margin-top:0">
+        <input type="text" id="noteInput" placeholder="New note…" aria-label="New note">
+        <button id="addNoteBtn" type="button">Add</button>
+      </div>
+      <div class="err" id="noteError" role="alert"></div>
+      <ul class="items" id="noteList"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="systemH">
+      <h2 id="systemH">System</h2>
+      <p class="hint">Live figures from this page and your browser storage.</p>
+      <div id="systemStats"></div>
+      <button id="refreshStatsBtn" type="button" class="ghost">Refresh stats</button>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="credit">Built by MITHAIGHAR TOUFIQ</div>
+  <div>Project #152 of 152 · Advanced · TOUSI — Agentic AI Ecosystem · Runs fully offline · Your tasks and notes never leave this browser</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
